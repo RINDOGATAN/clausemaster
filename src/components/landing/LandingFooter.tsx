@@ -2,9 +2,15 @@
 
 interface LandingFooterProps {
   t: (key: string) => string;
+  locale: "en" | "es";
 }
 
-export default function LandingFooter({ t }: LandingFooterProps) {
+/** A storefront page in the landing page's language (Spanish pages live under /es). */
+export function storefrontUrl(locale: "en" | "es", path: string): string {
+  return `https://todo.law${locale === "es" ? "/es" : ""}${path}`;
+}
+
+export default function LandingFooter({ t, locale }: LandingFooterProps) {
   return (
     <footer className="py-12 border-t border-border">
       <div className="container px-6">
@@ -18,19 +24,19 @@ export default function LandingFooter({ t }: LandingFooterProps) {
 
           <nav className="flex items-center gap-6">
             <a
-              href="https://todo.law/privacy"
+              href={storefrontUrl(locale, "/privacy")}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {t("footer.privacy")}
             </a>
             <a
-              href="https://todo.law/terms"
+              href={storefrontUrl(locale, "/terms")}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {t("footer.terms")}
             </a>
             <a
-              href="https://todo.law"
+              href={storefrontUrl(locale, "/marketplace")}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {t("footer.marketplace")} &rarr;
