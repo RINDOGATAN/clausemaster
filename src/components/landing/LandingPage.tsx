@@ -129,7 +129,7 @@ export default function LandingPage() {
         heroVideo="/hero-clausemaster-v2-bg.mp4"
         callbackUrl="/documents"
       />
-      <LandingFooter t={t} />
+      <LandingFooter t={t} locale={locale} />
     </>
   );
 }
