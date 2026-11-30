@@ -214,7 +214,7 @@ export default function LandingContentV2({
   );
 
   return (
-    <main>
+    <main id="main">
       {/* ═══ HERO ═══ */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">

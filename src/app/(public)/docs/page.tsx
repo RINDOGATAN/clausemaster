@@ -11,7 +11,12 @@ import {
 import { brand } from "@/config/brand";
 
 // Each documentation page names its own address as canonical.
-export const metadata: Metadata = { alternates: { canonical: "/docs" } };
+export const metadata: Metadata = {
+  title: "Clausemaster Documentation",
+  description:
+    "Everything you need to build legal skills, extend your own todo.law stack, and contribute to the LegalQuants community on Clausemaster.",
+  alternates: { canonical: "/docs" },
+};
 
 export default function DocsOverviewPage() {
   return (

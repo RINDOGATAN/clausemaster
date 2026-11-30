@@ -11,7 +11,12 @@ import {
 } from "lucide-react";
 
 // Each documentation page names its own address as canonical.
-export const metadata: Metadata = { alternates: { canonical: "/docs/client" } };
+export const metadata: Metadata = {
+  title: "For Startups | Clausemaster Docs",
+  description:
+    "Upload contracts, get AI analysis, and request expert lawyer reviews, all from a single dashboard.",
+  alternates: { canonical: "/docs/client" },
+};
 
 export default function ClientDocsPage() {
   return (

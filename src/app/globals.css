@@ -143,6 +143,22 @@
 }
 
 @layer components {
+  /* Skip link (WCAG 2.4.1): off screen until it receives keyboard focus. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
   /* Centered container — matches startups.todo.law (1400px max) */
   .container {
     @apply mx-auto w-full;

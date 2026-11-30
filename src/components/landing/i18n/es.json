@@ -1,6 +1,8 @@
 {
   "header.badge": "Clausemaster",
   "header.cta": "Iniciar sesión",
+  "header.menu": "Menú",
+  "a11y.skip": "Saltar al contenido",
 
   "hero.badge": "Plataforma de Publicación de Skills",
   "hero.title.prefix": "Construye los ",

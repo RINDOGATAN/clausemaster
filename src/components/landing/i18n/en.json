@@ -1,6 +1,8 @@
 {
   "header.badge": "Clausemaster",
   "header.cta": "Sign In",
+  "header.menu": "Menu",
+  "a11y.skip": "Skip to content",
 
   "hero.badge": "Skill Publisher Platform",
   "hero.title.prefix": "Build the ",

@@ -12,7 +12,12 @@ import {
 } from "lucide-react";
 
 // Each documentation page names its own address as canonical.
-export const metadata: Metadata = { alternates: { canonical: "/docs/analysis" } };
+export const metadata: Metadata = {
+  title: "AI Analysis Pipeline | Clausemaster Docs",
+  description:
+    "Clausemaster uses a three-step AI pipeline powered by the Vercel AI SDK to analyze contracts. Choose between our free community model or bring your own API key for premium providers.",
+  alternates: { canonical: "/docs/analysis" },
+};
 
 export default function AnalysisDocsPage() {
   return (

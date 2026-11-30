@@ -10,7 +10,12 @@ import {
 } from "lucide-react";
 
 // Each documentation page names its own address as canonical.
-export const metadata: Metadata = { alternates: { canonical: "/docs/internal" } };
+export const metadata: Metadata = {
+  title: "For Admins | Clausemaster Docs",
+  description:
+    "Review submitted skills, administer invite codes, publish approved skills, and oversee platform activity.",
+  alternates: { canonical: "/docs/internal" },
+};
 
 export default function InternalDocsPage() {
   return (

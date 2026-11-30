@@ -114,6 +114,7 @@ export default function LandingPage() {
 
   return (
     <>
+      <a href="#main" className="skip-link">{t("a11y.skip")}</a>
       <LandingHeader
         t={t}
         locale={locale}
