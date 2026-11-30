@@ -26,7 +26,7 @@ export default function ReviewsDocsPage() {
 
       {/* Lifecycle */}
       <section id="lifecycle" className="scroll-mt-20">
-        <h2 className="text-xl font-semibold text-foreground mb-4">
+        <h2 id="flow-lifecycle-heading" className="text-xl font-semibold text-foreground mb-4">
           Review Lifecycle
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
@@ -36,6 +36,7 @@ export default function ReviewsDocsPage() {
 
         <div className="card-brutal">
           <FlowDiagram
+            labelledBy="flow-lifecycle-heading"
             steps={[
               { label: "Pending", description: "In the queue" },
               { label: "Claimed", description: "Lawyer working" },

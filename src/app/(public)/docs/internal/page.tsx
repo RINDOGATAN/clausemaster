@@ -75,7 +75,7 @@ export default function InternalDocsPage() {
 
       {/* Submission Queue */}
       <section id="submissions" className="scroll-mt-20">
-        <h2 className="text-xl font-semibold text-foreground mb-4">
+        <h2 id="flow-submissions-heading" className="text-xl font-semibold text-foreground mb-4">
           Submission Queue
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
@@ -85,6 +85,7 @@ export default function InternalDocsPage() {
 
         <div className="card-brutal mb-6">
           <FlowDiagram
+            labelledBy="flow-submissions-heading"
             steps={[
               { label: "Submitted", description: "By publisher" },
               { label: "In Review", description: "Admin examines" },

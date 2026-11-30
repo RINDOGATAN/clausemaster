@@ -7,7 +7,7 @@ No business strategy, pricing, personal data, or infrastructure narratives.
 
 ## Tech Stack
 
-- **Framework**: Next.js 16.1.4, TypeScript, React 19
+- **Framework**: Next.js 16.4.6, TypeScript, React 19
 - **API Layer**: tRPC 11.8.1 with superjson
 - **Database**: Prisma 5.22.0 + PostgreSQL
 - **Auth**: NextAuth 4.24.13 (magic link + Google OAuth)

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback, useEffect, useSyncExternalStore } from "react";
+import { useState, useCallback, useSyncExternalStore } from "react";
 import { FileSearch, Blocks, Store, Globe, FileText, ClipboardCheck, Shield } from "lucide-react";
 import LandingHeader from "../LandingHeader";
 import LandingContentV2 from "./LandingContentV2";
 import LandingFooter from "../LandingFooter";
+import { useDocumentLang } from "@/lib/document-lang";
 
 import en from "./i18n/en.json";
 import es from "./i18n/es.json";
@@ -42,10 +43,9 @@ export default function LandingPageV2() {
   }, [locale]);
 
   // The page switches language in the browser; keep the document's language
-  // attribute in step so assistive technology reads it correctly (WCAG 3.1.1).
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
+  // attribute in step so assistive technology reads it correctly (WCAG 3.1.1),
+  // and put the server's value back when the landing unmounts.
+  useDocumentLang(locale);
 
   const dict = locale === "es" ? es : en;
   const authDict = locale === "es" ? authEs : authEn;
