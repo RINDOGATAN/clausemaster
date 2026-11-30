@@ -33,7 +33,7 @@ export default function AuthLayout({
             rel="noopener noreferrer"
             className="hover:text-foreground transition-colors"
           >
-            Privacy Policy
+            Privacy
           </a>
           <span className="hidden sm:inline">&middot;</span>
           <a
@@ -42,7 +42,7 @@ export default function AuthLayout({
             rel="noopener noreferrer"
             className="hover:text-foreground transition-colors"
           >
-            Terms of Service
+            Terms
           </a>
         </div>
       </footer>
