@@ -8,11 +8,14 @@ interface FlowStep {
 interface FlowDiagramProps {
   steps: FlowStep[];
   direction?: "horizontal" | "vertical";
+  /** Id of the visible heading that names the diagram (the scrollable box is focusable, so it needs a name). */
+  labelledBy?: string;
 }
 
 export function FlowDiagram({
   steps,
   direction = "horizontal",
+  labelledBy,
 }: FlowDiagramProps) {
   if (direction === "vertical") {
     return (
@@ -47,7 +50,12 @@ export function FlowDiagram({
 
   // Horizontal
   return (
-    <div tabIndex={0} className="flex items-start gap-0 overflow-x-auto pb-2">
+    <div
+      tabIndex={0}
+      role={labelledBy ? "group" : undefined}
+      aria-labelledby={labelledBy}
+      className="flex items-start gap-0 overflow-x-auto pb-2"
+    >
       {steps.map((step, i) => (
         <div key={i} className="flex items-start">
           <div className="flex flex-col items-center min-w-[100px]">

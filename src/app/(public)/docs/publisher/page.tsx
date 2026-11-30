@@ -85,7 +85,7 @@ export default function PublisherDocsPage() {
 
       {/* Document Analysis */}
       <section id="analysis" className="scroll-mt-20">
-        <h2 className="text-xl font-semibold text-foreground mb-4">
+        <h2 id="flow-analysis-heading" className="text-xl font-semibold text-foreground mb-4">
           Document Analysis
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
@@ -95,6 +95,7 @@ export default function PublisherDocsPage() {
         </p>
         <div className="card-brutal">
           <FlowDiagram
+            labelledBy="flow-analysis-heading"
             steps={[
               { label: "Upload" },
               { label: "Extract" },
@@ -108,7 +109,7 @@ export default function PublisherDocsPage() {
 
       {/* Skill Generation */}
       <section id="skill-generation" className="scroll-mt-20">
-        <h2 className="text-xl font-semibold text-foreground mb-4">
+        <h2 id="flow-skill-generation-heading" className="text-xl font-semibold text-foreground mb-4">
           Skill Generation
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
@@ -121,6 +122,7 @@ export default function PublisherDocsPage() {
 
         <div className="card-brutal mb-6">
           <FlowDiagram
+            labelledBy="flow-skill-generation-heading"
             steps={[
               { label: "Analyze", description: "Run AI analysis" },
               { label: "Generate", description: "Create skill draft" },
@@ -287,10 +289,11 @@ export default function PublisherDocsPage() {
 
         {/* Pipeline flow */}
         <div className="card-brutal mb-6">
-          <h3 className="text-sm font-semibold text-foreground mb-4">
+          <h3 id="flow-running-skill-heading" className="text-sm font-semibold text-foreground mb-4">
             From Clausemaster to Running Skill
           </h3>
           <FlowDiagram
+            labelledBy="flow-running-skill-heading"
             steps={[
               { label: "Clausemaster", description: "Analyze & generate" },
               { label: "Review", description: "Edit & refine" },

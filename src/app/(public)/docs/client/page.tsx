@@ -32,7 +32,7 @@ export default function ClientDocsPage() {
 
       {/* Upload & Analysis Flow */}
       <section id="upload-flow" className="scroll-mt-20">
-        <h2 className="text-xl font-semibold text-foreground mb-4">
+        <h2 id="flow-upload-heading" className="text-xl font-semibold text-foreground mb-4">
           Upload &amp; Analysis Flow
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
@@ -41,6 +41,7 @@ export default function ClientDocsPage() {
         </p>
         <div className="card-brutal">
           <FlowDiagram
+            labelledBy="flow-upload-heading"
             steps={[
               { label: "Upload", description: "PDF, DOCX, or TXT" },
               { label: "Extract", description: "Text extraction" },

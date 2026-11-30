@@ -34,11 +34,12 @@ export default function AnalysisDocsPage() {
 
       {/* Pipeline Overview */}
       <section id="pipeline" className="scroll-mt-20">
-        <h2 className="text-xl font-semibold text-foreground mb-4">
+        <h2 id="flow-pipeline-heading" className="text-xl font-semibold text-foreground mb-4">
           Pipeline Overview
         </h2>
         <div className="card-brutal">
           <FlowDiagram
+            labelledBy="flow-pipeline-heading"
             steps={[
               {
                 label: "Classification",
