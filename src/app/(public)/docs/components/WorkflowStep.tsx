@@ -28,7 +28,7 @@ export function WorkflowStep({
       {/* Right: content */}
       <div className="pb-8">
         <div className="flex items-center gap-2 mb-1">
-          <h4 className="text-sm font-semibold text-foreground">{title}</h4>
+          <h3 className="text-sm font-semibold text-foreground">{title}</h3>
           {actor && (
             <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
               {actor}

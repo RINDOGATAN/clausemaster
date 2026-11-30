@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Scale,
@@ -8,6 +9,9 @@ import {
   Globe,
 } from "lucide-react";
 import { brand } from "@/config/brand";
+
+// Each documentation page names its own address as canonical.
+export const metadata: Metadata = { alternates: { canonical: "/docs" } };
 
 export default function DocsOverviewPage() {
   return (
@@ -71,7 +75,7 @@ export default function DocsOverviewPage() {
         </div>
         <p className="text-sm text-muted-foreground mt-4">
           For a full walkthrough of the workflow, see the{" "}
-          <Link href="/docs/guide" className="text-primary hover:underline">
+          <Link href="/docs/guide" className="text-primary underline underline-offset-2">
             End-to-End Guide
           </Link>
           .

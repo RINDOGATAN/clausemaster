@@ -14,7 +14,7 @@ export default function AuthLayout({
       <header className="border-b border-border">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/logo-negative.svg" alt="TODO.LAW" style={{ height: "28px", width: "auto" }} />
+            <img src="/logo-negative.svg" alt="TODO.LAW" width={537} height={178} style={{ height: "28px", width: "auto" }} />
             <span className="text-primary" style={{ fontFamily: "var(--font-display), 'Jost', sans-serif", fontWeight: 600 }}>CLAUSEMASTER</span>
           </Link>
           <LanguageSwitcher />

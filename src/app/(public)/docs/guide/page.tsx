@@ -14,6 +14,7 @@ export const metadata = {
   title: "End-to-End Guide | Clausemaster Docs",
   description:
     "From uploading a document to running your skill in todo.law apps and LegalQuants runtimes.",
+  alternates: { canonical: "/docs/guide" },
 };
 
 const steps = [

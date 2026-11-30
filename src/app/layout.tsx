@@ -26,6 +26,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  // Resolves each page's own relative canonical address. No canonical is set
+  // here: a canonical in the root layout would be inherited by every page.
+  metadataBase: new URL("https://clausemaster.todo.law"),
   title: `CLAUSEMASTER - ${brand.tagline}`,
   description: brand.description,
   icons: {

@@ -125,6 +125,12 @@ export default function LandingContentV2({
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+    // Visitors who ask for reduced motion see the still first frame (WCAG 2.2.2).
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      vid.pause();
+      vid.removeAttribute("autoplay");
+      return;
+    }
     const tryPlay = () => {
       vid.play().catch(() => {
         const handler = () => {
