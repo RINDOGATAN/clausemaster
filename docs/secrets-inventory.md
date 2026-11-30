@@ -54,7 +54,7 @@ Read by the code, safe to expose, listed so the cross-check is complete.
 The tables were built from every `process.env` read in the tree:
 
 ```bash
-grep -rhoE 'process\.env\.[A-Z0-9_]+' src e2e scripts middleware.ts playwright.config.ts next.config.ts | sort -u
+grep -rhoE 'process\.env\.[A-Z0-9_]+' src e2e scripts playwright.config.ts next.config.ts | sort -u
 ```
 
 `NEXTAUTH_SECRET` and `NEXTAUTH_URL` do not appear in that output because NextAuth reads
