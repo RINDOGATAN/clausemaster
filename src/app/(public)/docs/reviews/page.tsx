@@ -4,7 +4,12 @@ import { WorkflowStep } from "../components/WorkflowStep";
 import { Bell, MessageSquare } from "lucide-react";
 
 // Each documentation page names its own address as canonical.
-export const metadata: Metadata = { alternates: { canonical: "/docs/reviews" } };
+export const metadata: Metadata = {
+  title: "Review System | Clausemaster Docs",
+  description:
+    "Clausemaster connects startups with qualified lawyers for expert review of AI-analyzed contracts. The review system manages the full lifecycle from request to completion.",
+  alternates: { canonical: "/docs/reviews" },
+};
 
 export default function ReviewsDocsPage() {
   return (

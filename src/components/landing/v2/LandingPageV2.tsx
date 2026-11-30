@@ -129,12 +129,15 @@ export default function LandingPageV2() {
       "footer.privacy": locale === "es" ? "Protecci\u00f3n de datos" : "Privacy",
       "footer.terms": locale === "es" ? "Condiciones" : "Terms",
       "footer.marketplace": locale === "es" ? "Skills TODO.LAW" : "TODO.LAW Skills",
+      "header.menu": locale === "es" ? "Men\u00fa" : "Menu",
+      "a11y.skip": locale === "es" ? "Saltar al contenido" : "Skip to content",
     };
     return map[key] ?? key;
   };
 
   return (
     <>
+      <a href="#main" className="skip-link">{headerFooterT("a11y.skip")}</a>
       <LandingHeader
         t={headerFooterT}
         locale={locale}

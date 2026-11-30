@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /sign-in
 Disallow: /verify-request
 Disallow: /auth/
 Disallow: /account/
