@@ -289,7 +289,7 @@ export default function DashboardLayout({
             rel="noopener noreferrer"
             className="text-primary hover:underline"
           >
-            Terms of Use
+            Terms
           </a>{" "}
           &middot;{" "}
           <a
@@ -298,7 +298,7 @@ export default function DashboardLayout({
             rel="noopener noreferrer"
             className="text-primary hover:underline"
           >
-            Privacy Notice
+            Privacy
           </a>
         </div>
       </footer>

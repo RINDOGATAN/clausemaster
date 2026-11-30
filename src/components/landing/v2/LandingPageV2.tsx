@@ -120,8 +120,8 @@ export default function LandingPageV2() {
       "header.badge": "Clausemaster",
       "header.cta": locale === "es" ? "Iniciar sesi\u00f3n" : "Sign In",
       "footer.tagline": locale === "es" ? "Constructor de skills legales" : "Legal skill builder",
-      "footer.privacy": locale === "es" ? "Privacidad" : "Privacy",
-      "footer.terms": locale === "es" ? "T\u00e9rminos" : "Terms",
+      "footer.privacy": locale === "es" ? "Protecci\u00f3n de datos" : "Privacy",
+      "footer.terms": locale === "es" ? "Condiciones" : "Terms",
       "footer.marketplace": locale === "es" ? "Skills TODO.LAW" : "TODO.LAW Skills",
     };
     return map[key] ?? key;

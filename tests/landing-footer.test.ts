@@ -31,3 +31,18 @@ test("the Spanish footer links to the Spanish privacy, terms and marketplace pag
     assert.ok(!h.includes(url), url);
   }
 });
+
+test("the landing footer uses the storefront's legal link labels in both languages", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (l: string) =>
+    JSON.parse(readFileSync(new URL(`../src/components/landing/i18n/${l}.json`, import.meta.url), "utf8"));
+  const en = read("en");
+  const es = read("es");
+  assert.equal(en["footer.privacy"], "Privacy");
+  assert.equal(en["footer.terms"], "Terms");
+  assert.equal(es["footer.privacy"], "Protección de datos");
+  assert.equal(es["footer.terms"], "Condiciones");
+  const v2 = readFileSync(new URL("../src/components/landing/v2/LandingPageV2.tsx", import.meta.url), "utf8");
+  assert.ok(v2.includes('"footer.privacy": locale === "es" ? "Protecci\\u00f3n de datos" : "Privacy"'));
+  assert.ok(v2.includes('"footer.terms": locale === "es" ? "Condiciones" : "Terms"'));
+});
