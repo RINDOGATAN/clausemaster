@@ -17,8 +17,8 @@ export default function LandingHeader({ t, locale, onLocaleToggle }: LandingHead
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
       <div className="nav-header px-6">
         <div className="flex items-center justify-between h-14">
-          <a href="https://todo.law" className="flex items-center gap-3">
-            <img src="/logo-negative.svg" alt="TODO.LAW" style={{ height: "28px", width: "auto" }} />
+          <a href="https://www.todo.law" className="flex items-center gap-3">
+            <img src="/logo-negative.svg" alt="TODO.LAW" width={537} height={178} style={{ height: "28px", width: "auto" }} />
             <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 bg-accent/10 text-accent rounded-full text-xs font-medium uppercase tracking-wider" style={{ fontFamily: "var(--font-display), 'Jost', sans-serif", fontWeight: 600 }}>
               {t("header.badge")}
             </span>

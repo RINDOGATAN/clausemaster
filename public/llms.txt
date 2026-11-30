@@ -46,4 +46,4 @@ Clausemaster is part of the TODO.LAW platform for AI-native legal services:
 - **Clausemaster** (clausemaster.todo.law) - Legal documents into installable AI skills
 - **Gavel** (gavel.todo.law) - Digital arbitration protocol
 
-For full ecosystem context, see: https://todo.law/llms-full.txt
+For full ecosystem context, see: https://www.todo.law/llms-full.txt

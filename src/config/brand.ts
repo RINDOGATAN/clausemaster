@@ -29,9 +29,10 @@ export const brand = {
   },
 
   links: {
-    website: "https://todo.law",
-    terms: "https://todo.law/terms",
-    privacy: "https://todo.law/privacy",
+    // The storefront answers on www.todo.law; the bare domain only redirects there.
+    website: "https://www.todo.law",
+    terms: "https://www.todo.law/terms",
+    privacy: "https://www.todo.law/privacy",
   },
 
   cookieDomain: ".todo.law",

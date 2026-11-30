@@ -39,6 +39,7 @@ export function DocsNav() {
           <Link
             key={section.href}
             href={section.href}
+            aria-current={pathname === section.href ? "page" : undefined}
             className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
               isActive
                 ? "text-primary bg-primary/10 border-l-2 border-primary font-medium"

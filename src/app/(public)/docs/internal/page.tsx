@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FlowDiagram } from "../components/FlowDiagram";
 import {
   BarChart3,
@@ -7,6 +8,9 @@ import {
   Users,
   Eye,
 } from "lucide-react";
+
+// Each documentation page names its own address as canonical.
+export const metadata: Metadata = { alternates: { canonical: "/docs/internal" } };
 
 export default function InternalDocsPage() {
   return (

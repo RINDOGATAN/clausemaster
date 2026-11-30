@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FlowDiagram } from "../components/FlowDiagram";
 import { WorkflowStep } from "../components/WorkflowStep";
 import {
@@ -8,6 +9,9 @@ import {
   ClipboardCopy,
   FileCheck,
 } from "lucide-react";
+
+// Each documentation page names its own address as canonical.
+export const metadata: Metadata = { alternates: { canonical: "/docs/client" } };
 
 export default function ClientDocsPage() {
   return (

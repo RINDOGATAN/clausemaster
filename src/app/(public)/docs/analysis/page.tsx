@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FlowDiagram } from "../components/FlowDiagram";
 import {
   FileSearch,
@@ -9,6 +10,9 @@ import {
   Zap,
   Key,
 } from "lucide-react";
+
+// Each documentation page names its own address as canonical.
+export const metadata: Metadata = { alternates: { canonical: "/docs/analysis" } };
 
 export default function AnalysisDocsPage() {
   return (

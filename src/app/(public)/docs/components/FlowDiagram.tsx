@@ -47,7 +47,7 @@ export function FlowDiagram({
 
   // Horizontal
   return (
-    <div className="flex items-start gap-0 overflow-x-auto pb-2">
+    <div tabIndex={0} className="flex items-start gap-0 overflow-x-auto pb-2">
       {steps.map((step, i) => (
         <div key={i} className="flex items-start">
           <div className="flex flex-col items-center min-w-[100px]">

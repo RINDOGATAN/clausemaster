@@ -10,24 +10,24 @@ const hrefs = (locale: "en" | "es") =>
   );
 
 test("storefrontUrl puts Spanish pages under /es", () => {
-  assert.equal(storefrontUrl("en", "/terms"), "https://todo.law/terms");
-  assert.equal(storefrontUrl("es", "/terms"), "https://todo.law/es/terms");
+  assert.equal(storefrontUrl("en", "/terms"), "https://www.todo.law/terms");
+  assert.equal(storefrontUrl("es", "/terms"), "https://www.todo.law/es/terms");
 });
 
 test("the English footer links to the English privacy, terms and marketplace pages", () => {
   const h = hrefs("en");
-  for (const url of ["https://todo.law/privacy", "https://todo.law/terms", "https://todo.law/marketplace"]) {
+  for (const url of ["https://www.todo.law/privacy", "https://www.todo.law/terms", "https://www.todo.law/marketplace"]) {
     assert.ok(h.includes(url), url);
   }
-  assert.equal(h.filter((u) => u.startsWith("https://todo.law/es")).length, 0);
+  assert.equal(h.filter((u) => u.startsWith("https://www.todo.law/es")).length, 0);
 });
 
 test("the Spanish footer links to the Spanish privacy, terms and marketplace pages", () => {
   const h = hrefs("es");
-  for (const url of ["https://todo.law/es/privacy", "https://todo.law/es/terms", "https://todo.law/es/marketplace"]) {
+  for (const url of ["https://www.todo.law/es/privacy", "https://www.todo.law/es/terms", "https://www.todo.law/es/marketplace"]) {
     assert.ok(h.includes(url), url);
   }
-  for (const url of ["https://todo.law/privacy", "https://todo.law/terms", "https://todo.law/marketplace"]) {
+  for (const url of ["https://www.todo.law/privacy", "https://www.todo.law/terms", "https://www.todo.law/marketplace"]) {
     assert.ok(!h.includes(url), url);
   }
 });

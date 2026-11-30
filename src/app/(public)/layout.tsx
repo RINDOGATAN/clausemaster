@@ -12,7 +12,7 @@ export default function PublicLayout({
       <header className="border-b border-border sticky top-0 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/logo-negative.svg" alt="TODO.LAW" style={{ height: "28px", width: "auto" }} />
+            <img src="/logo-negative.svg" alt="TODO.LAW" width={537} height={178} style={{ height: "28px", width: "auto" }} />
             <span className="text-primary" style={{ fontFamily: "var(--font-display), 'Jost', sans-serif", fontWeight: 600 }}>CLAUSEMASTER</span>
           </Link>
           <div className="flex items-center gap-6">
