@@ -3,6 +3,11 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import LandingPage from "@/components/landing/LandingPage";
 import LandingPageV2 from "@/components/landing/v2/LandingPageV2";
+import type { Metadata } from "next";
+
+// One address for the landing: the earlier version (?v=1) and the language
+// parameter (?lang=) are variants of "/".
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 interface Props {
   searchParams: Promise<{ v?: string }>;

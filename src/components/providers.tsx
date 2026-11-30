@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink } from "@trpc/client";
 import { SessionProvider } from "next-auth/react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import superjson from "superjson";
 import { trpc } from "@/lib/trpc";
@@ -13,7 +14,30 @@ function getBaseUrl() {
   return `http://localhost:${process.env.PORT ?? 3002}`;
 }
 
+/**
+ * The signed-in pages (the (dashboard) route group). Only these read the
+ * session in the browser. Public pages (landing, /docs, /sign-in, the 404
+ * page) have no session consumer, so they no longer call /api/auth/session on
+ * load, which wrote the sign-in library's CSRF and callback cookies on every
+ * visitor who never signed in.
+ */
+const SESSION_PREFIXES = [
+  "/admin",
+  "/documents",
+  "/my-skills",
+  "/onboarding",
+  "/publisher-setup",
+  "/reviews",
+  "/settings",
+  "/setup",
+];
+
+export function needsSession(pathname: string): boolean {
+  return SESSION_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname() ?? "";
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -44,13 +68,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
     })
   );
 
-  return (
-    <SessionProvider>
-      <trpc.Provider client={trpcClient} queryClient={queryClient}>
-        <QueryClientProvider client={queryClient}>
-          {children}
-        </QueryClientProvider>
-      </trpc.Provider>
-    </SessionProvider>
+  const tree = (
+    <trpc.Provider client={trpcClient} queryClient={queryClient}>
+      <QueryClientProvider client={queryClient}>
+        {children}
+      </QueryClientProvider>
+    </trpc.Provider>
   );
+
+  return needsSession(pathname) ? <SessionProvider>{tree}</SessionProvider> : tree;
 }

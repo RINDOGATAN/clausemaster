@@ -5,9 +5,10 @@ interface LandingFooterProps {
   locale: "en" | "es";
 }
 
-/** A storefront page in the landing page's language (Spanish pages live under /es). */
+/** A storefront page in the landing page's language (Spanish pages live under /es).
+ * The storefront answers on www.todo.law; the bare domain only redirects there. */
 export function storefrontUrl(locale: "en" | "es", path: string): string {
-  return `https://todo.law${locale === "es" ? "/es" : ""}${path}`;
+  return `https://www.todo.law${locale === "es" ? "/es" : ""}${path}`;
 }
 
 export default function LandingFooter({ t, locale }: LandingFooterProps) {
@@ -15,8 +16,8 @@ export default function LandingFooter({ t, locale }: LandingFooterProps) {
     <footer className="py-12 border-t border-border">
       <div className="container px-6">
         <div className="flex flex-col items-center gap-6">
-          <a href="https://todo.law" className="flex items-center gap-2">
-            <img src="/logo-negative.svg" alt="TODO.LAW" style={{ height: "30px", width: "auto" }} />
+          <a href="https://www.todo.law" className="flex items-center gap-2">
+            <img src="/logo-negative.svg" alt="TODO.LAW" width={537} height={178} loading="lazy" decoding="async" style={{ height: "30px", width: "auto" }} />
             <span className="text-xs text-muted-foreground font-body">
               {t("footer.tagline")}
             </span>

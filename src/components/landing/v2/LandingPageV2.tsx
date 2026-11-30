@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useSyncExternalStore } from "react";
+import { useState, useCallback, useEffect, useSyncExternalStore } from "react";
 import { FileSearch, Blocks, Store, Globe, FileText, ClipboardCheck, Shield } from "lucide-react";
 import LandingHeader from "../LandingHeader";
 import LandingContentV2 from "./LandingContentV2";
@@ -39,6 +39,12 @@ export default function LandingPageV2() {
     const next = locale === "en" ? "es" : "en";
     setLocaleCookie(next);
     setChosen(next);
+  }, [locale]);
+
+  // The page switches language in the browser; keep the document's language
+  // attribute in step so assistive technology reads it correctly (WCAG 3.1.1).
+  useEffect(() => {
+    document.documentElement.lang = locale;
   }, [locale]);
 
   const dict = locale === "es" ? es : en;

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FlowDiagram } from "../components/FlowDiagram";
 import { WorkflowStep } from "../components/WorkflowStep";
 import {
@@ -12,6 +13,9 @@ import {
   Cloud,
   ShoppingBag,
 } from "lucide-react";
+
+// Each documentation page names its own address as canonical.
+export const metadata: Metadata = { alternates: { canonical: "/docs/publisher" } };
 
 export default function PublisherDocsPage() {
   return (
@@ -139,9 +143,9 @@ export default function PublisherDocsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="card-brutal">
             <FileText className="w-5 h-5 text-primary mb-2" />
-            <h4 className="text-sm font-semibold text-foreground mb-1">
+            <h3 className="text-sm font-semibold text-foreground mb-1">
               Clauses / Criteria
-            </h4>
+            </h3>
             <p className="text-xs text-muted-foreground">
               Clause patterns with types, summaries, and bias indicators for
               contracts; scored criteria for assessments.
@@ -149,9 +153,9 @@ export default function PublisherDocsPage() {
           </div>
           <div className="card-brutal">
             <Sparkles className="w-5 h-5 text-primary mb-2" />
-            <h4 className="text-sm font-semibold text-foreground mb-1">
+            <h3 className="text-sm font-semibold text-foreground mb-1">
               Boilerplate / Guidance
-            </h4>
+            </h3>
             <p className="text-xs text-muted-foreground">
               Recommended clause wording for contracts; reviewer guidance for
               assessments.
@@ -159,9 +163,9 @@ export default function PublisherDocsPage() {
           </div>
           <div className="card-brutal">
             <KeyRound className="w-5 h-5 text-primary mb-2" />
-            <h4 className="text-sm font-semibold text-foreground mb-1">
+            <h3 className="text-sm font-semibold text-foreground mb-1">
               Metadata
-            </h4>
+            </h3>
             <p className="text-xs text-muted-foreground">
               Contract type, jurisdiction, applicable law, and categorization
               tags.
@@ -236,10 +240,10 @@ export default function PublisherDocsPage() {
           dual-format modules that work in both your own todo.law
           deployments and the{" "}
           <a
-            href="https://todo.law/skills"
+            href="https://www.todo.law/skills"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary hover:underline inline-flex items-center gap-1"
+            className="text-primary underline underline-offset-2 inline-flex items-center gap-1"
           >
             LegalQuants community
             <ExternalLink className="w-3 h-3" />
@@ -324,9 +328,9 @@ export default function PublisherDocsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="card-brutal">
             <ShoppingBag className="w-5 h-5 text-primary mb-2" />
-            <h4 className="text-sm font-semibold text-foreground mb-1">
+            <h3 className="text-sm font-semibold text-foreground mb-1">
               Dealroom
-            </h4>
+            </h3>
             <p className="text-xs text-muted-foreground">
               AI-powered deal management. Skills provide contract analysis,
               risk scoring, and clause generation.
@@ -334,9 +338,9 @@ export default function PublisherDocsPage() {
           </div>
           <div className="card-brutal">
             <FileText className="w-5 h-5 text-primary mb-2" />
-            <h4 className="text-sm font-semibold text-foreground mb-1">
+            <h3 className="text-sm font-semibold text-foreground mb-1">
               DPO Central
-            </h4>
+            </h3>
             <p className="text-xs text-muted-foreground">
               Privacy compliance platform. Skills automate DPIAs, vendor audits,
               and regulatory assessments.

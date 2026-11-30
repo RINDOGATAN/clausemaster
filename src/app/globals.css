@@ -348,6 +348,26 @@
   animation: reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Without scripts nothing adds .revealed: show the sections as they are. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+  }
+}
+
+/* Visitors who ask for reduced motion get the content without entrance
+   animations (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-in-right,
+  .reveal.revealed {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+  }
+}
+
 /* Print styles for report page */
 @media print {
   .no-print,

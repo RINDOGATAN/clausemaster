@@ -235,7 +235,7 @@ export default function SignInPage() {
             {t.rich("poweredBy", {
               link: () => (
                 <a
-                  href="https://todo.law"
+                  href="https://www.todo.law"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"
@@ -360,12 +360,12 @@ export default function SignInPage() {
           <p className="text-xs text-muted-foreground">
             {t.rich("bySigningIn", {
               termsLink: (chunks) => (
-                <a href="https://todo.law/terms" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                <a href="https://www.todo.law/terms" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
                   {chunks}
                 </a>
               ),
               privacyLink: (chunks) => (
-                <a href="https://todo.law/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                <a href="https://www.todo.law/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
                   {chunks}
                 </a>
               ),
