@@ -9,6 +9,7 @@ import {
   Scale,
 } from "lucide-react";
 import { brand } from "@/config/brand";
+import { docsPageJsonLd, jsonLdText } from "@/lib/structured-data";
 
 export const metadata = {
   title: "End-to-End Guide | Clausemaster Docs",
@@ -48,6 +49,8 @@ const steps = [
 export default function GuidePage() {
   return (
     <div className="space-y-16">
+      {/* Structured data from the page's own words (src/lib/structured-data.ts). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(docsPageJsonLd("/docs/guide", metadata.description ?? "")) }} />
       {/* Hero */}
       <section>
         <h1 className="text-3xl font-bold text-foreground mb-3">

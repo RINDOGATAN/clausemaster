@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FlowDiagram } from "../components/FlowDiagram";
 import { WorkflowStep } from "../components/WorkflowStep";
 import { Bell, MessageSquare } from "lucide-react";
+import { docsPageJsonLd, jsonLdText } from "@/lib/structured-data";
 
 // Each documentation page names its own address as canonical.
 export const metadata: Metadata = {
@@ -14,6 +15,8 @@ export const metadata: Metadata = {
 export default function ReviewsDocsPage() {
   return (
     <div className="space-y-16">
+      {/* Structured data from the page's own words (src/lib/structured-data.ts). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(docsPageJsonLd("/docs/reviews", metadata.description ?? "")) }} />
       {/* Hero */}
       <section>
         <div className="flex items-center gap-2 mb-1">
