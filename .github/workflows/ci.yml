@@ -1,12 +1,74 @@
 name: CI
 
+# When it runs (order 075, the rule LexBooks and Dealroom already follow): on every pull
+# request, which is the check before a merge; on main once a night, and then only if main
+# moved since the last successful nightly or manual run; and by hand (Actions tab, "Run
+# workflow"). A merge no longer gets a run of its own: it repeated the run the pull request
+# had just passed.
+# The dependency audit runs every night all the same (the "nightly" job, from the lockfile,
+# nothing installed; soft, like the audit step below). The nightly time, 05:59 UTC, is night
+# in Los Angeles and in Madrid, off the top of the hour.
+#
+# Order 075: the hosting platform no longer builds pull requests (scripts/vercel-ignore.sh), so
+# the production build runs here, last, to catch a broken build before the merge.
 on:
-  push:
-    branches: [main]
   pull_request:
+  schedule:
+    - cron: "59 5 * * *"
+  workflow_dispatch:
 
 jobs:
+  nightly:
+    # Scheduled runs only: the dependency audit every night, and whether main moved since the
+    # last successful nightly or manual run on main. If the earlier runs cannot be read,
+    # everything runs. Under a minute on the one-core machine (RUNNER_SMALL, a repository
+    # variable, overrides it).
+    name: nightly · dependency audit, main moved
+    if: github.event_name == 'schedule'
+    runs-on: ${{ vars.RUNNER_SMALL || 'ubuntu-slim' }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      moved: ${{ steps.moved.outputs.moved }}
+    steps:
+      - name: Has main moved since the last successful run?
+        id: moved
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          WORKFLOW: ci.yml
+        run: |
+          last=$(gh api "repos/$REPO/actions/workflows/$WORKFLOW/runs?branch=main&status=success&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select(.event == \"schedule\" or .event == \"workflow_dispatch\")][0].head_sha // empty" \
+            2>/dev/null || true)
+          if [ -n "$last" ] && [ "$last" = "$GITHUB_SHA" ]; then
+            echo "main has not moved since the last successful run ($last): nothing more runs."
+            echo "moved=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "main moved since the last successful run (${last:-none found}): the check runs."
+            echo "moved=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout the lockfile only
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            package.json
+            package-lock.json
+          sparse-checkout-cone-mode: false
+
+      # Soft, as in the check job (its comment says why and until when).
+      - name: Dependency audit (high or critical)
+        run: npm audit --audit-level=high --package-lock-only
+        continue-on-error: true
+
   check:
+    needs: nightly
+    # !cancelled(): runs although the nightly job was skipped (pull request, manual run).
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.nightly.outputs.moved == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -47,3 +109,8 @@ jobs:
       - name: Lint
         run: npm run lint
         continue-on-error: true
+
+      # The hosting platform's build (package.json "build": prisma generate, then next build).
+      # No secrets: the build needs none.
+      - name: Production build
+        run: npm run build
