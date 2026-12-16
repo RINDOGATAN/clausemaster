@@ -1,11 +1,11 @@
 #!/bin/sh
 # Vercel "ignored build step" (vercel.json, ignoreCommand): exit 0 skips the build, exit 1
-# builds. Run by Vercel from the repository root. The same rule as DPO Central's (order 075):
+# builds. Run by Vercel from the repository root.
 # - FORCE_BUILD=true on the project always builds: a settings change (an environment
 #   variable) needs a build to take effect even when no file changed. Set it, redeploy,
 #   then remove it.
 # - Off main nothing is built, except a branch whose name starts with preview/ (for a test address
-#   the owner or the Senior Orchestrator must look at). A pull request's own checks run the
+#   that has to be looked at). A pull request's own checks run the
 #   production build (.github/workflows/ci.yml: "check", Production build), so a broken build is
 #   still caught before the merge.
 # - On main: builds on a first deployment, on a redeploy of the same commit, and whenever the

@@ -1,7 +1,7 @@
 version: 2
 updates:
-  # Order 075: at most one grouped pull request a week for version updates (minor and patch
-  # together; a major version goes to the owner, so none is raised), and security updates
+  # At most one grouped pull request a week for version updates (minor and patch together;
+  # major versions are not raised, they are upgraded by hand), and security updates
   # at once, grouped into one pull request. Each pull request runs the full checks, so
   # fewer pull requests cost fewer minutes.
   - package-ecosystem: npm

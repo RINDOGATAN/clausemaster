@@ -1,5 +1,5 @@
 #!/bin/sh
-# Test of the ignored-build step, scripts/vercel-ignore.sh (order 075). Runs it in a
+# Test of the ignored-build step, scripts/vercel-ignore.sh. Runs it in a
 # throw-away repository: every branch case, FORCE_BUILD, and on main a change to what is
 # built, to documents only, to tests only, to check files only. No network.
 # Usage: sh scripts/test-vercel-ignore.sh   (exit 0 when every case passes)

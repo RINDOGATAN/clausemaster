@@ -1,15 +1,15 @@
 name: CI
 
-# When it runs (order 075, the rule LexBooks and Dealroom already follow): on every pull
+# When it runs: on every pull
 # request, which is the check before a merge; on main once a night, and then only if main
 # moved since the last successful nightly or manual run; and by hand (Actions tab, "Run
 # workflow"). A merge no longer gets a run of its own: it repeated the run the pull request
 # had just passed.
 # The dependency audit runs every night all the same (the "nightly" job, from the lockfile,
-# nothing installed; soft, like the audit step below). The nightly time, 05:59 UTC, is night
-# in Los Angeles and in Madrid, off the top of the hour.
+# nothing installed; soft, like the audit step below). The nightly time, 05:59 UTC, is off the top
+# of the hour.
 #
-# Order 075: the hosting platform no longer builds pull requests (scripts/vercel-ignore.sh), so
+# The hosting platform no longer builds pull requests (scripts/vercel-ignore.sh), so
 # the production build runs here, last, to catch a broken build before the merge.
 on:
   pull_request:
